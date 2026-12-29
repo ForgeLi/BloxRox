@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#72b4ed">
+  <title>Play · BloxRox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+  <header class="game-topbar">
+    <a class="game-back" href="index.html">‹ <span>BloxRox</span></a>
+    <div class="game-heading"><strong id="game-title">Loading experience…</strong><small id="game-owner"></small></div>
+    <button class="button button-outline room-toggle" id="players-toggle" type="button" aria-expanded="false">Players <span id="player-count">1</span></button>
+    <button class="button button-outline room-toggle" id="chat-toggle" type="button" aria-expanded="false">Chat</button>
+    <button class="button button-outline theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">☾ Dark</button>
+    <a class="button button-outline" id="edit-experience" href="studio.html" hidden>Open in Studio</a>
+  </header>
+  <main class="game-viewport">
+    <canvas id="game-canvas" tabindex="0" aria-label="Interactive 3D game world"></canvas>
+    <div class="game-hud"><span>W forward · A left · S back · D right</span><span>Space jump</span><span>Drag to look · Scroll to zoom</span></div>
+    <p class="game-error" id="game-error" role="alert" hidden></p>
+    <section class="room-panel players-panel" id="players-panel" aria-label="Players in this game" hidden>
+      <header><strong>In this game</strong><button type="button" data-close-room aria-label="Close players">×</button></header>
+      <p class="room-status" id="room-status" aria-live="polite">Connecting to game…</p>
+      <ol class="leaderboard-list" id="leaderboard-list" aria-live="polite"></ol>
+    </section>
+    <section class="room-panel chat-panel" id="chat-panel" aria-label="Game chat" hidden>
+      <header><strong>Game chat</strong><button type="button" data-close-room aria-label="Close chat">×</button></header>
+      <ol class="chat-messages" id="chat-messages" aria-live="polite"></ol>
+      <form class="chat-form" id="chat-form">
+        <label class="sr-only" for="chat-input">Message</label>
+        <input id="chat-input" maxlength="240" autocomplete="off" placeholder="Say something kind…" required>
+        <button type="submit" aria-label="Send message">Send</button>
+      </form>
+      <p class="chat-error" id="chat-error" role="alert"></p>
+    </section>
+    <div class="touch-controls" aria-label="Movement controls">
+      <button type="button" data-move="forward" aria-label="Move forward">▲</button>
+      <button type="button" data-move="left" aria-label="Move left">◀</button>
+      <button type="button" data-move="back" aria-label="Move backward">▼</button>
+      <button type="button" data-move="right" aria-label="Move right">▶</button>
+      <button type="button" data-move="jump" aria-label="Jump">Jump</button>
+    </div>
+  </main>
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+  </script>
+  <script src="theme.js"></script>
+  <script type="module" src="game-page.js?v=12"></script>
+</body>
+</html>

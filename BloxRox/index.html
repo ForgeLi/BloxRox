@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>BloxRox — Play, create, repeat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="BloxRox home"><span class="brand-mark">B</span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-filter="all"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <button class="nav-item" data-filter="Popular"><span class="nav-icon">▥</span><span>Charts</span></button>
+        <button class="nav-item" data-open-studio><span class="nav-icon">◇</span><span>Studio</span></button>
+        <button class="nav-item" data-auth-open><span class="nav-icon">▤</span><span>Chat</span></button>
+        <button class="nav-item" id="my-profile-nav"><span class="nav-icon">●</span><span>Me</span></button>
+        <button class="nav-item admin-nav" id="admin-nav" data-open-admin hidden><span class="nav-icon">⚙</span><span>Admin</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="creator-card">
+        <div class="creator-icon">✧</div>
+        <strong>Got a game idea?</strong>
+        <p>Make a place of your own and share it with everyone.</p>
+        <button class="button button-purple button-small" data-open-create>＋ Create a game</button>
+      </div>
+      <div class="side-footer"><span class="online-dot"></span> BloxRox community <span class="online-count">2.4k online</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <a class="top-brand" href="#" aria-label="BloxRox home"><span class="brand-mark">B</span><span>Blox<span class="brand-accent">Rox</span></span></a>
+        <label class="search-wrap"><span class="search-icon">⌕</span><input id="search-input" type="search" placeholder="Search games..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        <div class="top-actions"><button class="account-profile" id="account-profile" type="button" aria-label="Open profile"><span class="avatar" id="account-avatar" title="Guest player">G</span><span class="guest-label" id="account-name">Guest</span><span class="admin-badge" id="account-admin-badge" hidden>★ ADMIN</span></button><button class="button button-outline theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="Switch to dark mode">☾ Dark</button><button class="button button-outline" id="login-button" data-auth-open>Log in</button><button class="button button-purple top-create" id="signup-button" data-auth-open>Sign up</button><button class="button button-outline" id="logout-button" hidden>Log out</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="friends-section" aria-label="Friends online">
+          <div class="section-heading"><div><div class="section-kicker">SAMPLE FRIEND ACTIVITY</div><h2>Friends <span class="friends-count">(6)</span><span class="heading-spark">›</span></h2></div><span class="online-label">Demo players</span></div>
+          <div class="friends-row">
+            <button class="friend-tile add-friend" data-auth-open><span class="friend-avatar add-avatar">＋</span><strong>Add friends</strong></button>
+            <button class="friend-tile" data-profile="koalacorn"><span class="friend-avatar friend-one">K<span class="friend-online"></span></span><strong>koalacorn</strong><small>Cloudtop Quest</small></button>
+            <button class="friend-tile" data-profile="MoonMallow"><span class="friend-avatar friend-two">M<span class="friend-online"></span></span><strong>MoonMallow</strong><small>Chill Café</small></button>
+            <button class="friend-tile" data-profile="JellyBean"><span class="friend-avatar friend-three">J<span class="friend-online"></span></span><strong>JellyBean</strong><small>Obby Rush</small></button>
+            <button class="friend-tile" data-profile="RoboRaccoon"><span class="friend-avatar friend-four">R<span class="friend-online"></span></span><strong>RoboRaccoon</strong><small>Sky Racers</small></button>
+            <button class="friend-tile" data-profile="starryskies"><span class="friend-avatar friend-five">S<span class="friend-online"></span></span><strong>starryskies</strong><small>Petal Garden</small></button>
+          </div>
+        </section>
+
+        <section class="game-section" id="discover">
+          <div class="section-heading"><div><div class="section-kicker">SAMPLE GAME LISTINGS</div><h2 id="section-title">Recommended for you <span class="heading-spark">✦</span></h2></div><div class="discovery-actions"><button class="button button-outline" data-open-create>Create game</button><button class="text-button" id="see-all">See all <span>→</span></button></div></div>
+          <div class="game-grid" id="game-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden><span>◌</span><h3>No games found</h3><p>Try a different search, or create the first game in this category.</p><button class="button button-purple button-small" data-open-create>＋ Create a game</button></div>
+        </section>
+        <footer class="page-footer"><span>Made for players, by players <span class="footer-heart">♥</span></span><div><div class="download-links"><a class="launcher-download" href="game.py" download>↓ Game.py</a><a class="launcher-download" href="studio.py" download>Studio.py</a><a class="bundle-download" href="/download/bloxrox.zip">Download app bundle (.zip)</a></div><small class="download-note">The Python launchers need the rest of the extracted ZIP folder.</small></div></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="create-dialog" class="modal">
+    <form id="create-form" class="modal-card">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <div class="modal-eyebrow">YOUR WORLD, YOUR RULES</div><h2>Create a game</h2><p class="modal-intro">Give your game a name and a cover image. You can update it anytime.</p>
+      <label class="field-label" for="game-title">Game name</label><input class="text-input" id="game-title" name="title" maxlength="48" placeholder="e.g. Moonlight Mountain" required>
+      <label class="field-label" for="game-description">What's it about?</label><textarea class="text-input textarea" id="game-description" name="description" maxlength="160" placeholder="Tell players what they'll discover..." required></textarea>
+      <label class="field-label" for="game-category">Category</label><select class="text-input" id="game-category" name="category"><option>Adventure</option><option>Chill</option><option>Obby</option><option>Social</option><option>Racing</option><option>New</option></select>
+      <label class="field-label" for="game-image">Thumbnail <span class="optional">(optional)</span></label>
+      <label class="upload-box" for="game-image"><span class="upload-icon">↑</span><span id="upload-label"><strong>Choose an image</strong> or drop it here<br><small>PNG, JPG, or GIF · up to 3 MB</small></span><img id="image-preview" alt="Selected game thumbnail preview" hidden></label>
+      <input id="game-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="button button-purple submit-button" type="submit">Create your game <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="auth-dialog" class="modal auth-modal">
+    <form id="auth-form" class="modal-card" novalidate>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <div class="modal-eyebrow">WELCOME TO BLOXROX</div><h2 id="auth-title">Log in</h2><p class="modal-intro" id="auth-intro">Pick up right where you left off.</p>
+      <label class="field-label" for="auth-username">Username</label><input class="text-input" id="auth-username" name="username" minlength="3" maxlength="20" autocomplete="username" placeholder="Your username" required>
+      <label class="field-label" for="auth-password">Password</label><input class="text-input" id="auth-password" name="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required>
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <button class="button button-purple submit-button" id="auth-submit" type="submit">Log in</button>
+      <p class="auth-switch"><span id="auth-switch-prompt">New around here?</span> <button type="button" id="auth-switch">Sign up</button></p>
+      <p class="admin-setup-area" id="admin-setup-area" hidden><span id="admin-setup-message"></span> <button type="button" id="admin-setup-button">Create the BloxRox admin account</button></p>
+      <p class="auth-local-note">Local demo accounts are stored on this computer.</p>
+    </form>
+  </dialog>
+
+  <dialog id="world-dialog" class="modal world-modal">
+    <section class="modal-card world-card">
+      <header class="world-header">
+        <div><div class="modal-eyebrow" id="world-mode-label">GAME PREVIEW</div><h2 id="world-title">Cloudtop Quest</h2><p id="world-description"></p></div>
+        <div class="world-header-actions"><button type="button" class="button button-outline" id="world-view-rotate">⟳ Rotate</button><button class="button button-outline" id="world-edit-button" hidden>✎ Edit build</button><button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button></div>
+      </header>
+      <div class="world-stage">
+        <canvas id="world-canvas" tabindex="0" aria-label="3D game world"></canvas>
+        <div class="world-hud" id="world-hud">WASD / arrow keys to move · Drag to look around</div>
+        <p class="world-error" id="world-error" role="alert" hidden></p>
+      </div>
+      <div class="world-toolbar" id="world-toolbar" hidden>
+        <div class="block-palette" aria-label="Choose a building block color">
+          <button type="button" class="palette-color selected" data-world-color="#f2bc64" aria-label="Gold block"></button>
+          <button type="button" class="palette-color" data-world-color="#55b88a" aria-label="Green block"></button>
+          <button type="button" class="palette-color" data-world-color="#638be6" aria-label="Blue block"></button>
+          <button type="button" class="palette-color" data-world-color="#db7390" aria-label="Pink block"></button>
+          <button type="button" class="palette-color" data-world-color="#9a76dc" aria-label="Purple block"></button>
+        </div>
+        <button type="button" class="button button-outline" id="world-remove-button">⌫ Remove block</button>
+        <button type="button" class="button button-purple" id="world-save-button">Save build</button>
+      </div>
+      <footer class="world-footer"><span id="world-owner"></span><span id="world-status">Click a tile to build</span></footer>
+    </section>
+  </dialog>
+
+  <dialog id="profile-dialog" class="modal profile-modal">
+    <section class="modal-card profile-card">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <div class="profile-banner"><span class="profile-banner-orbit"></span><span class="profile-banner-label">BLOXROX PLAYER</span><span class="profile-banner-figure"><i></i><b></b><em></em></span></div>
+      <div class="profile-summary">
+        <div class="profile-avatar" id="profile-avatar">K</div>
+        <div class="profile-identity"><div><h2 id="profile-username">Player</h2><span class="admin-badge profile-admin-badge" id="profile-admin-badge" hidden>★ ADMIN</span></div><small id="profile-handle">@Player</small></div>
+        <div class="profile-actions"><button class="button button-outline" id="profile-edit-button" hidden>Edit profile</button><button class="button button-purple" id="profile-avatar-button" hidden>Edit avatar</button></div>
+      </div>
+      <div class="profile-stats"><span><strong id="profile-friends">0</strong> Friends</span><span><strong id="profile-followers">0</strong> Followers</span><span><strong id="profile-following">0</strong> Following</span></div>
+      <p class="profile-bio" id="profile-bio">Welcome to my BloxRox profile!</p>
+      <section class="profile-section"><h3>Currently Wearing</h3><div class="profile-items" id="profile-wearing"></div></section>
+      <section class="profile-section"><h3>Favorites <span>›</span></h3><div class="profile-items" id="profile-favorites"></div></section>
+      <section class="profile-section"><h3>Badges</h3><div class="profile-badges" id="profile-badges"></div></section>
+    </section>
+  </dialog>
+
+  <dialog id="avatar-dialog" class="modal avatar-modal">
+    <form class="modal-card avatar-card" id="avatar-form">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <div class="modal-eyebrow">MAKE IT YOURS</div><h2>Edit avatar</h2><p class="modal-intro">Choose your outfit color and face. Publish your look to your account so other players can see it in games.</p>
+      <h3 class="avatar-option-heading">Outfit color</h3>
+      <div class="avatar-colors" aria-label="Choose outfit color">
+        <button type="button" class="avatar-color selected" data-avatar-color="#466fd0" aria-label="Blue outfit"></button>
+        <button type="button" class="avatar-color" data-avatar-color="#e75e63" aria-label="Red outfit"></button>
+        <button type="button" class="avatar-color" data-avatar-color="#36a879" aria-label="Green outfit"></button>
+        <button type="button" class="avatar-color" data-avatar-color="#9a68d4" aria-label="Purple outfit"></button>
+        <button type="button" class="avatar-color" data-avatar-color="#ef9b3d" aria-label="Orange outfit"></button>
+        <button type="button" class="avatar-color" data-avatar-color="#e8c950" aria-label="Yellow outfit"></button>
+      </div>
+      <h3 class="avatar-option-heading">Pixel face</h3>
+      <div class="face-options" role="group" aria-label="Choose a pixel face">
+        <button type="button" class="face-option selected" data-face="smile"><span>:)</span><small>Smile</small></button>
+        <button type="button" class="face-option" data-face="happy"><span>:D</span><small>Happy</small></button>
+        <button type="button" class="face-option" data-face="cool"><span>B)</span><small>Cool</small></button>
+        <button type="button" class="face-option" data-face="sleepy"><span>-_-</span><small>Sleepy</small></button>
+        <button type="button" class="face-option" data-face="surprised"><span>:O</span><small>Surprised</small></button>
+        <button type="button" class="face-option" data-face="neutral"><span>:|</span><small>Neutral</small></button>
+      </div>
+      <p class="form-error" id="avatar-error" role="alert"></p>
+      <button class="button button-purple submit-button" type="submit">Publish avatar</button>
+    </form>
+  </dialog>
+
+  <dialog id="admin-dialog" class="modal admin-modal">
+    <section class="modal-card admin-card">
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      <div class="modal-eyebrow">BLOXROX CONTROL ROOM</div><h2>Admin panel</h2><p class="modal-intro">Manage accounts on this BloxRox server and game builds saved in this browser.</p>
+      <div class="admin-stats"><div><strong id="admin-user-count">0</strong><span>Accounts</span></div><div><strong id="admin-game-count">0</strong><span>Local game builds</span></div></div>
+      <div class="admin-section"><h3>Registered accounts</h3><div class="admin-list" id="admin-users"><p class="admin-loading">Loading accounts…</p></div></div>
+      <div class="admin-section"><h3>Local game builds</h3><div class="admin-list" id="admin-games"><p class="admin-loading">No player builds in this browser.</p></div></div>
+      <p class="form-error" id="admin-error" role="alert"></p>
+    </section>
+  </dialog>
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+  </script>
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

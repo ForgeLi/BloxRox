@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f8">
+  <title>BloxRox Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="studio-page">
+  <header class="studio-topbar">
+    <a class="studio-brand" href="index.html"><span class="brand-mark">B</span><span>BloxRox <b>Studio</b></span></a>
+    <label class="studio-title-wrap"><span>EXPERIENCE</span><input id="studio-title" maxlength="48" aria-label="Experience title"></label>
+    <div class="studio-actions">
+      <button class="button button-outline" id="new-project">＋ New</button>
+      <button class="button button-outline" id="save-project">Save</button>
+      <button class="button button-outline theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">☾ Dark</button>
+      <a class="button button-purple" id="play-project" href="game.html">▶ Play</a>
+    </div>
+  </header>
+  <main class="studio-layout">
+    <aside class="studio-panel">
+      <div class="studio-panel-heading"><span>TOOLBOX</span><strong>Build</strong></div>
+      <p class="studio-help">Click the ground to place a block. Drag to orbit; scroll to zoom.</p>
+      <div class="studio-tool-row"><button type="button" class="studio-tool selected" data-tool="place">▧ <span>Place block</span></button><button type="button" class="studio-tool" data-tool="erase">⌫ <span>Erase</span></button></div>
+      <h3>Block color</h3>
+      <div class="studio-palette" aria-label="Block color">
+        <button type="button" class="studio-swatch selected" data-color="#f2bc64" aria-label="Gold"></button>
+        <button type="button" class="studio-swatch" data-color="#55b88a" aria-label="Green"></button>
+        <button type="button" class="studio-swatch" data-color="#638be6" aria-label="Blue"></button>
+        <button type="button" class="studio-swatch" data-color="#db7390" aria-label="Pink"></button>
+        <button type="button" class="studio-swatch" data-color="#9a76dc" aria-label="Purple"></button>
+      </div>
+      <div class="studio-scene-info"><span>SCENE</span><strong>Baseplate</strong><small>3D world · 8 × 8 build area</small></div>
+      <div class="studio-status" id="studio-status" role="status">Ready to build</div>
+      <p class="studio-storage-note">Projects are saved in this browser on this computer.</p>
+    </aside>
+    <section class="studio-workspace" aria-label="3D Studio viewport">
+      <div class="studio-viewport-bar"><span>◉ Perspective</span><span>● Local project</span></div>
+      <canvas id="studio-canvas" tabindex="0" aria-label="BloxRox Studio 3D building area"></canvas>
+      <p class="studio-error" id="studio-error" role="alert" hidden></p>
+      <div class="studio-hint">Right-click is not needed · Click ground to build · WASD to navigate</div>
+    </section>
+  </main>
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+  </script>
+  <script src="theme.js"></script>
+  <script type="module" src="studio.js?v=7"></script>
+</body>
+</html>
